@@ -187,9 +187,11 @@ final class SettingsPage {
 		settings_fields( self::GROUP );
 
 		$active = self::activeTab();
+		// Free Form Certificate's settings layout: the menu card, then the
+		// open panel beside a side column that holds Save.
 		echo '<div class="ie-tabs">';
 		self::nav( $active );
-		echo '<div class="ie-tabs__panels">';
+		echo '<div class="ie-tabs__body"><div class="ie-tabs__panels">';
 
 		// General.
 		self::openPanel( 'general', $active );
@@ -312,7 +314,7 @@ final class SettingsPage {
 		// shows the mode in effect, disabled, so it neither posts nor
 		// autosaves, and Settings::save() keeps the stored choice.
 		$ffc_mode = Theme::ffcMode();
-		self::openCard( __( 'Dark Mode', 'institutional-email' ), 'theme' );
+		self::openCard( __( 'Dark Mode', 'institutional-email' ), 'dark-mode' );
 		echo '<table class="form-table" role="presentation"><tbody>';
 		printf(
 			'<tr><th scope="row"><label for="ie-dark-mode">%1$s</label></th><td><select id="ie-dark-mode" %2$s>',
@@ -552,8 +554,11 @@ final class SettingsPage {
 		Documentation::render();
 		echo '</div>';
 
-		echo '</div></div>';
-		echo '<div class="ie-submit"' . ( 'documentation' === $active ? ' hidden' : '' ) . '>';
+		echo '</div>';
+		// The side column stays when the documentation hides Save, so the
+		// panel keeps its width from tab to tab.
+		echo '<aside class="ie-tabs__side">';
+		echo '<div class="card ie-submit"' . ( 'documentation' === $active ? ' hidden' : '' ) . '>';
 		// The family's primary button, in core's `p.submit` like the
 		// submit_button() it replaces; name and id stay `submit`.
 		echo '<p class="submit">';
@@ -569,6 +574,7 @@ final class SettingsPage {
 		);
 		echo '</p>';
 		echo '</div>';
+		echo '</aside></div></div>';
 		echo '</form></div>';
 	}
 
