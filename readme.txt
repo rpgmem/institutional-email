@@ -2,7 +2,7 @@
 Contributors: rpgmem
 Tags: email, school, students, teachers, shortcode
 Requires at least: 6.8
-Tested up to: 7.1.3
+Tested up to: 7.1.5
 Stable tag: 1.6.0
 Requires PHP: 8.3
 License: AGPLv3 or later

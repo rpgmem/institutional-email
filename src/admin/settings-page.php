@@ -555,9 +555,10 @@ final class SettingsPage {
 		echo '</div>';
 
 		echo '</div>';
-		// The side column stays when the documentation hides Save, so the
-		// panel keeps its width from tab to tab.
+		// The side column holds Save, or the documentation's quick navigation
+		// on that tab, as in Free Form Certificate.
 		echo '<aside class="ie-tabs__side">';
+		Documentation::contents( 'documentation' === $active );
 		echo '<div class="card ie-submit"' . ( 'documentation' === $active ? ' hidden' : '' ) . '>';
 		// The family's primary button, in core's `p.submit` like the
 		// submit_button() it replaces; name and id stay `submit`.

@@ -28,11 +28,12 @@
 	--ie-bg-disabled: #e7e8ea;
 
 	/* Free Form Certificate's layout tokens (#2486 there). */
+	--ie-radius-sm: 4px;
 	--ie-radius-md: 6px;
 	--ie-radius-lg: 8px;
 	--ie-nav-width: 220px;
 	--ie-side-width: 300px;
-	--ie-gap: 24px;
+	--ie-gap: 20px;
 	--ie-side-top: calc(var(--wp-admin--admin-bar--height, 32px) + 20px);
 	--ie-side-max-height: calc(100vh - var(--ie-side-top) - 20px);
 
@@ -233,7 +234,7 @@
 	flex: 0 0 var(--ie-nav-width);
 	max-height: var(--ie-side-max-height);
 	margin: 0;
-	padding: 4px;
+	padding: 6px;
 	overflow-y: auto;
 	border: 1px solid var(--ie-border);
 	border-radius: var(--ie-radius-lg);
@@ -249,7 +250,7 @@
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	padding: 8px 12px;
+	padding: 8px 10px;
 	border-radius: var(--ie-radius-md);
 	color: var(--ie-text);
 	line-height: 1.3;
@@ -257,9 +258,11 @@
 	transition: background-color 0.15s ease, color 0.15s ease;
 }
 
+/* FFC draws the menu icon at 23px in a 20px box, so the row stays 36px. */
 .ie-settings .ie-tabs__tab .ie-icon {
-	width: 20px;
-	height: 20px;
+	width: 23px;
+	height: 23px;
+	margin: -1.5px 0;
 }
 
 .ie-settings .ie-tabs__tab:hover,
@@ -342,9 +345,9 @@
 .ie-settings .card h2 {
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	margin: 0 0 20px;
-	padding-bottom: 12px;
+	gap: 0.4em;
+	margin: 0 0 16px;
+	padding-bottom: 10px;
 	border-bottom: 1px solid var(--ie-border-light);
 	color: var(--ie-text);
 	font-size: 16px;
@@ -352,8 +355,8 @@
 }
 
 .ie-settings .card h2 .ie-icon {
-	width: 20px;
-	height: 20px;
+	width: 1.15em;
+	height: 1.15em;
 }
 
 .ie-settings .card h3 {
@@ -427,13 +430,15 @@
 }
 
 .ie-settings .ie-doc-search input {
+	box-sizing: border-box;
 	width: 100%;
+	min-height: 40px;
 }
 
 .ie-settings .ie-doc-contents ul {
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
+	gap: 2px;
 	margin: 0;
 }
 
@@ -452,7 +457,7 @@
 	gap: 8px;
 	padding: 8px 12px;
 	border: 1px solid var(--ie-border);
-	border-radius: var(--ie-radius-md);
+	border-radius: var(--ie-radius-sm);
 	background: var(--ie-bg-card);
 	color: var(--ie-primary);
 	font-weight: 500;
@@ -462,6 +467,8 @@
 
 .ie-settings .ie-doc-contents a .ie-icon {
 	flex: 0 0 auto;
+	width: 18.4px;
+	height: 18.4px;
 	color: var(--ie-text-muted);
 }
 
@@ -485,33 +492,6 @@
 /* A topic reached from the contents lands below the admin bar. */
 .ie-settings .ie-doc h2[id] {
 	scroll-margin-top: 48px;
-}
-
-/* Wide screens: the contents is a column beside the topics and stays in
-   view while they scroll (46px clears the admin bar); a list taller than
-   the window scrolls on its own. Narrower, it stays above them. */
-@media screen and (min-width: 1100px) {
-	.ie-settings .ie-doc-layout {
-		display: grid;
-		grid-template-columns: 260px minmax(0, 1fr);
-		gap: 16px;
-		align-items: start;
-	}
-
-	.ie-settings .ie-doc-contents {
-		position: sticky;
-		top: 46px;
-		max-height: calc(100vh - 62px);
-		margin-bottom: 0;
-		overflow-y: auto;
-	}
-}
-
-.ie-settings .ie-doc-credits {
-	margin: 16px 0 0;
-	padding-top: 12px;
-	border-top: 1px solid var(--ie-border-light);
-	color: var(--ie-text-secondary);
 }
 
 .ie-settings .ie-doc dl {
