@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - **The settings screen follows Free Form Certificate's current layout** (#135). The menu is its own card and stays in view, the cards are flat with 8 px corners, and Save sits in a side column; no outer box and no width cap. The Dark Mode card's icon takes Free Form Certificate's name, `dark-mode`.
+- **The settings screen takes Free Form Certificate's measures, and the documentation its opening card** (#137). Icons, spacing and tiles measure as FFC's; the documentation opens with what the plugin is, who made it and its licence, and the Quick Navigation sits in the side column. Tested up to WordPress 7.1.5.
+
 
 ## [1.6.0] (2026-11-08) — `6050c842`
 
