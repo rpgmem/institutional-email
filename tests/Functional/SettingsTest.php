@@ -171,12 +171,12 @@ final class SettingsTest extends WP_UnitTestCase {
 		$_GET['tab'] = 'documentation';
 		$html        = $this->renderScreen();
 		self::assertStringContainsString( 'class="ie-tabs__panel is-active" id="ie-panel-documentation"', $html );
-		self::assertStringContainsString( '<div class="ie-submit" hidden>', $html );
+		self::assertStringContainsString( '<div class="card ie-submit" hidden>', $html );
 		self::assertStringContainsString( 'id="ie-doc-overview"', $html );
 		self::assertStringContainsString( 'Alex Meusburger', $html );
 
 		unset( $_GET['tab'] );
-		self::assertStringContainsString( '<div class="ie-submit">', $this->renderScreen(), 'The other tabs keep Save Changes.' );
+		self::assertStringContainsString( '<div class="card ie-submit">', $this->renderScreen(), 'The other tabs keep Save Changes.' );
 	}
 
 	public function test_a_refused_domain_is_reported(): void {

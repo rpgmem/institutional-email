@@ -46,4 +46,18 @@ describe( 'settings tabs', () => {
 		document.querySelector( '[data-ie-tab="nope"]' ).click();
 		expect( document.getElementById( 'ie-panel-general' ).classList.contains( 'is-active' ) ).toBe( true );
 	} );
+
+	it( 'shows the documentation navigation in the side column on that tab only, in place of Save', () => {
+		document.querySelector( '.ie-tabs ul' ).insertAdjacentHTML( 'beforeend', tab( 'documentation', false ) );
+		document.querySelector( '.ie-tabs > div' ).insertAdjacentHTML( 'beforeend', panel( 'documentation', false ) );
+		document.querySelector( 'form' ).insertAdjacentHTML( 'beforeend', '<div class="ie-settings"><div class="ie-submit"></div><nav class="ie-doc-contents" hidden></nav></div>' );
+		runScript( 'assets/js/admin-settings.js' );
+		const docs = document.querySelectorAll( '[data-ie-tab="documentation"]' );
+		docs[ docs.length - 1 ].click();
+		expect( document.querySelector( '.ie-doc-contents' ).hidden ).toBe( false );
+		expect( document.querySelector( '.ie-submit' ).hidden ).toBe( true );
+		document.querySelector( '[data-ie-tab="general"]' ).click();
+		expect( document.querySelector( '.ie-doc-contents' ).hidden ).toBe( true );
+		expect( document.querySelector( '.ie-submit' ).hidden ).toBe( false );
+	} );
 } );

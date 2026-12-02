@@ -101,33 +101,39 @@ final class DocumentationTest extends TestCase {
 		ob_start();
 		Documentation::render();
 		$html = (string) ob_get_clean();
+		ob_start();
+		Documentation::contents( true );
+		$nav = (string) ob_get_clean();
 
-		preg_match_all( '/<a href="#(ie-doc-[a-z]+)">/', $html, $links );
+		preg_match_all( '/<a href="#(ie-doc-[a-z]+)">/', $nav, $links );
 		preg_match_all( '/<h2 id="(ie-doc-[a-z]+)">/', $html, $cards );
 		self::assertCount( count( Documentation::topics() ), $cards[1] );
 		self::assertSame( $cards[1], $links[1] );
-		self::assertStringContainsString( '<input type="search" id="ie-doc-search"', $html );
+		self::assertStringContainsString( '<input type="search" id="ie-doc-search"', $nav );
 		self::assertStringContainsString( 'data-ie-goto="rules"', $html );
 		self::assertStringContainsString( 'Open the Address rules tab', $html );
 	}
 
 	/**
-	 * The contents and the topics share one layout element, which the
-	 * stylesheet turns into two columns on a wide screen; the credits stay
-	 * outside it, below both.
+	 * As in Free Form Certificate: the topics open with a card that says what
+	 * the plugin is, who made it, where its code lives and its licence, and
+	 * the quick navigation is a card of the side column, hidden off the tab.
 	 */
-	public function test_the_contents_and_the_topics_share_one_layout(): void {
+	public function test_the_topics_open_with_the_plugin_card_and_the_navigation_sits_apart(): void {
 		ob_start();
 		Documentation::render();
 		$html = (string) ob_get_clean();
 
-		self::assertStringStartsWith( '<div class="ie-doc-layout"><nav class="card ie-doc-contents" aria-label="Quick Navigation">', $html );
-		$nav    = strpos( $html, '</nav>' );
-		$topics = strpos( $html, '<div class="ie-doc-topics">' );
-		self::assertNotFalse( $nav );
-		self::assertNotFalse( $topics );
-		self::assertGreaterThan( $nav, $topics );
-		self::assertStringContainsString( '</div></div></div><p class="ie-doc-credits">', $html );
+		self::assertStringStartsWith( '<div class="card ie-doc-intro"><h2>', $html );
+		self::assertStringContainsString( 'Complete Plugin Documentation', $html );
+		self::assertStringContainsString( 'AGPLv3 or later', $html );
+		self::assertStringContainsString( 'github.com/rpgmem/institutional-email', $html );
+		self::assertStringNotContainsString( 'ie-doc-contents', $html );
+		self::assertLessThan( strpos( $html, '<div class="ie-doc-topics">' ), strpos( $html, 'ie-doc-credits' ) );
+
+		ob_start();
+		Documentation::contents( false );
+		self::assertStringStartsWith( '<nav class="card ie-doc-contents" aria-label="Quick Navigation" hidden>', (string) ob_get_clean() );
 	}
 
 	/**
