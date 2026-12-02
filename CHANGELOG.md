@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.6.1] (2026-12-02)
+
 ### Changed
 
 - **The settings screen follows Free Form Certificate's current layout** (#135). The menu is its own card and stays in view, the cards are flat with 8 px corners, and Save sits in a side column; no outer box and no width cap. The Dark Mode card's icon takes Free Form Certificate's name, `dark-mode`.
