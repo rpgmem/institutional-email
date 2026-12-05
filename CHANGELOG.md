@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **The screenshots can be rebuilt from the repository** (#144). `.github/scripts/screenshots/seed.php` prepares a throwaway WordPress and `capture.mjs` types invented details into the forms and takes every screenshot the README shows.
 
+### Fixed
+
+- **Publishing the standalone form on Pages survives a slow artifact list and a re-run** (#146). The deploy tries once more after a pause when it finds no artifact, and each run attempt uploads an artifact of its own name, so re-running a failed release no longer finds two.
+
 ## [1.6.1] (2026-12-02) — `4c4f987`
 
 ### Changed
