@@ -13,6 +13,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Publishing the standalone form on Pages survives a slow artifact list and a re-run** (#146). The deploy tries once more after a pause when it finds no artifact, and each run attempt uploads an artifact of its own name, so re-running a failed release no longer finds two.
 
+### Security
+
+- **`glob` is forced to `^14.0.6` under `clean-css-cli`** (#149). Its latest release still pulls glob 7.2.3, which carries a Dependabot alert; an override scoped to it resolves 14.0.8. A dev/CI dependency only: nothing changes in the zip or the standalone page.
+
 ## [1.6.1] (2026-12-02) — `4c4f987`
 
 ### Changed
