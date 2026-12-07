@@ -61,6 +61,8 @@ The page opens with the profile selector. Add `?form=students` or `?form=teacher
 | ![State students' form](docs/screenshots/8-state-students.png) | ![State teachers: the SED link](docs/screenshots/9-state-teachers.png) |
 | ![Settings, Design tab](docs/screenshots/10-design.png) | |
 
+Every screenshot comes from a throwaway WordPress and invented names, dates and numbers. `.github/scripts/screenshots/` holds the two scripts that rebuild them: `seed.php` and `capture.mjs`.
+
 ## Privacy
 
 The address is computed by the script on the visitor's device: what is typed is never sent anywhere. By default the form sets no cookie and loads no third-party file. If an administrator switches on Google Analytics (off by default), the pages with a form load Google's tag, which sets Google's cookies, and record each address worked out with only the form and the network. The plugin stores only its own settings, in one option deleted with the plugin.
