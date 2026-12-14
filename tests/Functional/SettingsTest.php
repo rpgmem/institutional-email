@@ -27,6 +27,11 @@ final class SettingsTest extends WP_UnitTestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
+		// Every test starts with no script or style enqueued: the queues are
+		// globals no test case resets, so a test that asserts something is
+		// not enqueued would otherwise read what an earlier one enqueued.
+		$GLOBALS['wp_scripts'] = null;
+		$GLOBALS['wp_styles']  = null;
 		SettingsPage::registerSetting();
 	}
 
