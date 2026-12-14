@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
  *
  * @covers \InstitutionalEmail\Admin\Documentation
  */
-final class DocumentationTest extends TestCase {
+final class DocumentationCoverageTest extends TestCase {
 
 	/**
 	 * Plugin::$file before the test, put back after it.
