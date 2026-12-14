@@ -25,6 +25,7 @@
 	--ie-bg-input: #ffffff;
 	--ie-select-arrow: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23555%22%2F%3E%3C%2Fsvg%3E");
 	--ie-toggle-knob: #ffffff;
+	--ie-toggle-shadow: rgb(0 0 0 / 20%);
 	--ie-bg-disabled: #e7e8ea;
 
 	/* Free Form Certificate's layout tokens (#2486 there). */
@@ -75,6 +76,8 @@
 	--ie-success-light: #1a2e1a;
 	--ie-danger-text: #ef9a9a;
 	--ie-danger-light: #2e1515;
+	--ie-toggle-knob: #ffffff;
+	--ie-toggle-shadow: rgb(0 0 0 / 50%);
 	--ie-bg-disabled: #2c3338;
 	--ie-select-arrow: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23c3c4c7%22%2F%3E%3C%2Fsvg%3E");
 }
@@ -576,7 +579,7 @@
 	height: 18px;
 	border-radius: 50%;
 	background: var(--ie-toggle-knob);
-	box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+	box-shadow: 0 1px 2px var(--ie-toggle-shadow);
 	content: "";
 	transition: transform 0.15s ease;
 }
