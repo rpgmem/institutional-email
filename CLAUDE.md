@@ -132,6 +132,7 @@ The zip ships no Composer or npm dependency. The autoloader is inline in the mai
 
 These run in CI on every PR and on pushes to `main` and `develop`:
 - PHPUnit `unit` suite on PHP 8.3 and 8.4, and the functional suite against a real WordPress and MySQL (`phpunit.functional.xml.dist`). The functional suite runs on the latest WordPress and on **the declared floor**: the `floor` leg reads `Requires at least` from the plugin header, resolves it to that branch's newest patch release and swaps the WordPress test library to the same branch, so moving the floor moves the test. A floor nothing runs is a claim, not a requirement.
+- **`PHPUnit (PHP 8.4, reverse order)`** runs both suites with `--order-by=reverse`, as Free Form Certificate does: a test that passes only because an earlier one left a global, an option or a hook behind fails there. Reset what a test changes in its set-up, never at the end of the test that changed it. Reproduce with the same command.
 - PHPStan level 8, and PHPCS with WPCS and PHPCompatibilityWP.
 - ESLint over `assets/js` and Stylelint over `assets/css`.
 - **Verify minified assets are up to date**: CI runs `npm run build` and fails when an `assets/**/*.min.*` file changes or appears. Run `npm run build` after editing any file under `assets/css` or `assets/js`, and commit the `.min` and `.map` beside it.
@@ -140,9 +141,19 @@ These run in CI on every PR and on pushes to `main` and `develop`:
 - The release build against the newest tag.
 - Coverage floors. The PHP floor is `COVERAGE_FLOOR_LINES` in `tests.yml`, checked against the merged line coverage of the unit and functional suites (`bin/coverage-merge.php`). The JS floor is `thresholds.lines` in `vitest.config.mjs`, which counts every file in `assets/js`. The rule is the same in the four plugins (Free Form Certificate, Total Mail Queue, Email Signature Generator, Institutional Email) and in Site PWA: **a floor is the highest of 90%, the measured figure minus 5 points, and its current value.** So it is never below 90%, never more than 5 points behind what is measured, and never lowered — the one exception is an honest re-measure after deleting covered product code, recorded beside the floor. Raise it in the PR that delivers the gain, and only once the measured figure is above it.
 
-Two guards read the code rather than test it:
+**A test is seen to fail before it is trusted.** A new test is checked against the code it covers: break that line (drop the guard, flip the comparison, change the constant), run the test and see it fail, then restore the code and see it pass. The PR's Tests section says what was broken and which test caught it. When a change touches existing code, break the changed lines the same way, and a test that stays green is fixed in the same PR; the rest of the suite is not rewritten for its own sake. Two judgements keep this honest: a change that alters no behaviour (an equivalent mutant) is not a gap, and a value is pinned as a literal only when the number is a decision someone made (a 5-minute window, a 25-second timeout), never to freeze an incidental one.
+
+Guards that read the code rather than test it:
 - `ReadmeUpgradeNoticeTest`: the Upgrade Notice holds one entry, for the Stable tag, at most 300 characters, pointing at `CHANGELOG.md`, and the updater's own parser returns it.
 - `SuppressionTest`: every `phpcs:ignore` or `phpcs:disable` names a sniff and gives a reason after `--`; a `@phpstan-ignore` names an identifier with a reason, and the `-line` forms are refused.
+- `DistributionRootTest`: the root entries that survive `.distignore` are exactly the listed ones, and `bin/build-release-zip.sh` stages the zip outside the checkout; a new root file is either listed or excluded.
+- **The stylesheet guards**, Free Form Certificate's under this plugin's prefix and with its test names. They read `assets/css` through one parser, `tests/Support/CssSelectors.php`, a copy of Free Form Certificate's, so no two of them disagree about what a rule is; the sheets, the order they load in and the palettes `buttons.css` reads are `tests/Support/CssPalette.php`, where a new sheet is listed.
+  - `CssNamespaceAnchorTest`: every selector names something of the plugin's (`ie-` or `ie_` starting a class, an id or an attribute value), because the form is a guest in the theme's page and the settings in WordPress's. `:root` is allowed only while it declares nothing but `--ie-*` properties.
+  - `CssTokenReferenceTest`: a colour literal lives only in a custom property's value, and every `var(--ie-*)` without a fallback is declared by the sheet or one it loads after; `buttons.css` is checked against each palette that maps its tokens.
+  - `DarkModeCssTest`: each dark block redefines colour tokens only, and every light colour; every rule that paints a text colour on a ground meets 4.5:1 in both themes. A pair that inheritance creates is not seen; a render confirms one.
+  - `InlineStyleTest`: every `style=`, `<style>`, `wp_add_inline_style()` and script style assignment is frozen per file with its reason, both ways (the scan is `tests/Support/InlineStyles.php`).
+
+  Each scan has a self-check that fails when it reads nothing, so an empty result never reads as clean.
 
 A browser script under test runs through `runScript()` in `tests/js/helpers.js`, never `new Function()`, which V8 cannot attribute coverage to.
 
@@ -199,7 +210,8 @@ npm run build   # after editing assets/css or assets/js
 
 ## Code
 
-- **CSS lives in `assets/css`, never inline.** No `style=""` and no `wp_add_inline_style()`. The clipboard buffer the script appends to `<body>` takes `.ie-copy-buffer`. Two things stay inline, each because it cannot be a file: the shortcode's `--ie-*` custom properties (the configured design), whatever the script sets from a runtime value (the screenshot viewer's zoom transform).
+- **CSS lives in `assets/css`, never inline.** The clipboard buffer the script appends to `<body>` takes `.ie-copy-buffer`. What stays inline cannot be a file, and `InlineStyleTest` holds it to its list: the shortcode's `--ie-*` custom properties (the configured design, through `wp_add_inline_style()`), whatever the script sets from a runtime value (the screenshot viewer's zoom transform), and the standalone HTML, which inlines its sheet.
+- **Every selector carries the `ie-` prefix** (`CssNamespaceAnchorTest`), and every colour is an `--ie-*` token (`CssTokenReferenceTest`) that the dark block redefines (`DarkModeCssTest`).
 - **Minified in production.** Every enqueue goes through `Plugin::asset()`: the `.min` build normally, the readable source when `SCRIPT_DEBUG` is on. The zip ships both and leaves the source maps out. The standalone HTML inlines the sources, not the builds, so its build depends on nothing but the repository.
 - **Buttons and icons follow Free Form Certificate's families, copied, never required** (#89). A button is `Button::html()` in PHP or `button()` in `institutional-email.js`, a `.ie-btn` with a category (`primary` or `neutral`; add another from FFC's five only when a button needs it) and a `.ie-icon-*` class. `assets/css/buttons.css` reads only `--ie-btn-*` tokens, which each palette maps. An icon is a drawing in `Icons`, copied from FFC's registry; one reached through a class joins `Icons::MASKED`, and `assets/css/icons.css` is regenerated, never edited (`IE_UPDATE_ICON_CSS=1 vendor/bin/phpunit --filter ButtonStylesTest`). No emoji and no dashicon in the plugin's own markup.
 - **Dark Mode is Free Form Certificate's where that plugin is active** (`Theme::ffcActive()`, `FFC_VERSION` defined). The local field renders disabled and posts nothing, so `Settings::save()` keeps the stored value when the key is absent.
