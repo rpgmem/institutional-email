@@ -3,7 +3,7 @@ Contributors: rpgmem
 Tags: email, school, students, teachers, shortcode
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 Requires PHP: 8.3
 License: AGPLv3 or later
 License URI: https://www.gnu.org/licenses/agpl-3.0.html
@@ -75,5 +75,5 @@ The full history of every release is in [CHANGELOG.md](https://github.com/rpgmem
 
 == Upgrade Notice ==
 
-= 1.6.2 =
-Maintenance: the published standalone page survives a re-run of its release, and the screenshots are rebuilt from the repository. Nothing changes in the form, the settings or the addresses. Details in CHANGELOG.md.
+= 1.6.3 =
+Maintenance: the release zip carries only the plugin, and the stylesheets are held to the same guards as Free Form Certificate's. Nothing changes in the form, the settings or the addresses. Details in CHANGELOG.md.
