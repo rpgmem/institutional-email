@@ -36,10 +36,11 @@ final class Theme {
 	/**
 	 * Whether Free Form Certificate is active. Its main file defines
 	 * `FFC_VERSION` as it loads, so the constant is there exactly when the
-	 * plugin is active, on every request, from `plugins_loaded` on.
+	 * plugin is active, on every request, from `plugins_loaded` on;
+	 * `institutional_email_ffc_active` may answer otherwise.
 	 */
 	public static function ffcActive(): bool {
-		return defined( 'FFC_VERSION' );
+		return (bool) apply_filters( 'institutional_email_ffc_active', defined( 'FFC_VERSION' ) );
 	}
 
 	/**

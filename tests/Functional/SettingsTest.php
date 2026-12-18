@@ -27,6 +27,9 @@ final class SettingsTest extends WP_UnitTestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
+		// Free Form Certificate's presence is a filter here, so no test depends on the process.
+		remove_all_filters( 'institutional_email_ffc_active' );
+		add_filter( 'institutional_email_ffc_active', '__return_false' );
 		// Every test starts with no script or style enqueued: the queues are
 		// globals no test case resets, so a test that asserts something is
 		// not enqueued would otherwise read what an earlier one enqueued.
@@ -230,14 +233,10 @@ final class SettingsTest extends WP_UnitTestCase {
 
 	/**
 	 * Free Form Certificate active: its value shows, disabled, with the note,
-	 * and Save Changes keeps the plugin's own stored choice. FFC_VERSION
-	 * cannot be undefined, hence the process of its own.
-	 *
-	 * @runInSeparateProcess
-	 * @preserveGlobalState disabled
+	 * and Save Changes keeps the plugin's own stored choice.
 	 */
 	public function test_with_ffc_the_field_is_disabled_and_a_save_keeps_the_stored_choice(): void {
-		define( 'FFC_VERSION', '6.41.0' );
+		add_filter( 'institutional_email_ffc_active', '__return_true', 20 );
 		update_option( Theme::FFC_OPTION, array( 'dark_mode' => 'on' ) );
 		update_option( Settings::OPTION, array( 'dark_mode' => 'auto' ) );
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );

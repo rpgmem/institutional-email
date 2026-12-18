@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Free Form Certificate's presence can be answered by a filter** (#168). `institutional_email_ffc_active` decides whether Free Form Certificate sets the Dark Mode, and follows whether that plugin is loaded; the tests check both cases in one process, so none runs in a process of its own.
+
 ## [1.6.3] (2026-12-15) — `ca92777`
 
 ### Changed
