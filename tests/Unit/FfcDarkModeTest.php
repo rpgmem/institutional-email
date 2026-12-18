@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace IE\Tests\Unit;
 
 use Brain\Monkey;
+use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
 use InstitutionalEmail\Admin\Autosave;
 use InstitutionalEmail\Settings;
@@ -16,8 +17,8 @@ use WP_Error;
  * Where Free Form Certificate is active, its `dark_mode` decides the theme;
  * without it, this plugin's own setting does, as before (#89).
  *
- * `FFC_VERSION` cannot be undefined once a test defines it, so every test
- * that needs that plugin active runs in a process of its own.
+ * Free Form Certificate's presence is the `institutional_email_ffc_active` filter
+ * here, so both cases run in one process.
  *
  * @covers \InstitutionalEmail\Theme
  * @covers \InstitutionalEmail\Settings
@@ -48,7 +49,6 @@ final class FfcDarkModeTest extends TestCase {
 	}
 
 	public function test_without_ffc_the_local_setting_decides_as_before(): void {
-		self::assertFalse( defined( 'FFC_VERSION' ), 'This test must run where Free Form Certificate is absent.' );
 		$this->options = array(
 			Settings::OPTION  => array( 'dark_mode' => 'on' ),
 			Theme::FFC_OPTION => array( 'dark_mode' => 'off' ),
@@ -82,12 +82,8 @@ final class FfcDarkModeTest extends TestCase {
 		self::assertStringContainsString( 'ie:setting-saved', $script );
 	}
 
-	/**
-	 * @runInSeparateProcess
-	 * @preserveGlobalState disabled
-	 */
 	public function test_with_ffc_its_setting_decides_and_the_switch_ignores_local_saves(): void {
-		define( 'FFC_VERSION', '6.41.0' );
+		Filters\expectApplied( 'institutional_email_ffc_active' )->andReturn( true );
 		$this->options = array(
 			Settings::OPTION  => array( 'dark_mode' => 'off' ),
 			Theme::FFC_OPTION => array( 'dark_mode' => 'on' ),
@@ -112,12 +108,8 @@ final class FfcDarkModeTest extends TestCase {
 		self::assertStringNotContainsString( 'ie:setting-saved', $script, 'The disabled local field cannot repaint the page.' );
 	}
 
-	/**
-	 * @runInSeparateProcess
-	 * @preserveGlobalState disabled
-	 */
 	public function test_with_ffc_an_unknown_or_missing_value_reads_as_off(): void {
-		define( 'FFC_VERSION', '6.41.0' );
+		Filters\expectApplied( 'institutional_email_ffc_active' )->andReturn( true );
 		$this->options = array( Settings::OPTION => array( 'dark_mode' => 'on' ) );
 		self::assertSame( 'off', Theme::ffcMode(), 'No FFC option: that plugin\'s own default.' );
 
@@ -131,12 +123,8 @@ final class FfcDarkModeTest extends TestCase {
 		self::assertSame( 'auto', Theme::mode() );
 	}
 
-	/**
-	 * @runInSeparateProcess
-	 * @preserveGlobalState disabled
-	 */
 	public function test_with_ffc_the_local_field_does_not_autosave(): void {
-		define( 'FFC_VERSION', '6.41.0' );
+		Filters\expectApplied( 'institutional_email_ffc_active' )->andReturn( true );
 
 		$refused = Autosave::apply( Settings::defaults(), 'dark_mode', 'on' );
 		self::assertInstanceOf( WP_Error::class, $refused );

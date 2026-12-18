@@ -22,6 +22,9 @@ final class ShortcodeTest extends WP_UnitTestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
+		// Free Form Certificate's presence is a filter here, so no test depends on the process.
+		remove_all_filters( 'institutional_email_ffc_active' );
+		add_filter( 'institutional_email_ffc_active', '__return_false' );
 		// Enqueues from earlier tests outlive them.
 		$GLOBALS['wp_scripts'] = null;
 		$GLOBALS['wp_styles']  = null;
@@ -73,12 +76,9 @@ final class ShortcodeTest extends WP_UnitTestCase {
 
 	/**
 	 * With Free Form Certificate active the form follows its Dark Mode.
-	 *
-	 * @runInSeparateProcess
-	 * @preserveGlobalState disabled
 	 */
 	public function test_with_ffc_the_form_follows_its_dark_mode(): void {
-		define( 'FFC_VERSION', '6.41.0' );
+		add_filter( 'institutional_email_ffc_active', '__return_true', 20 );
 		update_option( Theme::FFC_OPTION, array( 'dark_mode' => 'auto' ) );
 		update_option( Settings::OPTION, array( 'dark_mode' => 'on' ) );
 
