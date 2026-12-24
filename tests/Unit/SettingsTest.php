@@ -174,7 +174,7 @@ final class SettingsTest extends TestCase {
 	}
 
 	public function test_the_password_is_plain_text_bounded_and_never_empty(): void {
-		self::assertSame( 'abc 123', Settings::sanitize( array( 'password' => ' <i>abc</i> 123 ' ) )['password'] );
+		self::assertSame( 'fake-abc 123', Settings::sanitize( array( 'password' => 'fake-<i>abc</i> 123 ' ) )['password'] );
 		self::assertSame( Config::PASSWORD, Settings::sanitize( array( 'password' => '   ' ) )['password'] );
 		self::assertSame( Settings::PASSWORD_MAX, mb_strlen( Settings::sanitize( array( 'password' => str_repeat( 'x', 200 ) ) )['password'] ) );
 	}
@@ -209,7 +209,7 @@ final class SettingsTest extends TestCase {
 		$settings = Settings::sanitize(
 			array(
 				'domain'        => 'example.org',
-				'password'      => 'secret',
+				'password'      => 'fake-secret',
 				'middle_min'    => 2,
 				'platform_name' => 'Moodle',
 				'platform_url'  => 'https://moodle.example.org/',
@@ -219,7 +219,7 @@ final class SettingsTest extends TestCase {
 		$config   = Settings::apply( Config::defaults(), $settings );
 
 		self::assertSame( 'example.org', $config['domain'] );
-		self::assertSame( 'secret', $config['password'] );
+		self::assertSame( 'fake-secret', $config['password'] );
 		self::assertSame( 2, $config['middleMin'] );
 		self::assertSame( 'Moodle', $config['platformName'] );
 		self::assertSame( 'https://moodle.example.org/', $config['platformUrl'] );
